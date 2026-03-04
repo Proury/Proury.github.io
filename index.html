@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,11 +8,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        /* 隐藏 details 原生的三角形标记 */
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-900 leading-relaxed selection:bg-blue-200">
 
-    <nav class="max-w-5xl mx-auto px-6 py-8 flex justify-between items-center">
+    <nav class="max-w-5xl mx-auto px-6 py-8 flex justify-between items-center sticky top-0 bg-gray-50/90 backdrop-blur-sm z-50 border-b border-gray-100/50">
         <div class="font-bold text-xl tracking-tight">Proury.</div>
         <div class="space-x-4 text-sm font-medium">
             <a href="#projects" class="hover:text-blue-600 transition">Projects</a>
@@ -31,64 +34,462 @@
         </p>
         <div class="flex space-x-4">
             <a href="#projects" class="bg-gray-900 text-white px-6 py-3 rounded-lg font-medium hover:bg-gray-800 transition shadow-lg">查看我的项目</a>
-            <a href="https://github.com/Proury" target="_blank" class="border border-gray-300 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition">GitHub</a>
+            <a href="https://github.com/Proury" target="_blank" class="border border-gray-300 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition bg-white">GitHub</a>
         </div>
     </header>
 
-    <section id="projects" class="max-w-5xl mx-auto px-6 py-16">
-        <h2 class="text-2xl font-bold mb-8 border-b pb-2">Selected Projects</h2>
+    <section id="projects" class="max-w-5xl mx-auto px-6 py-16 scroll-mt-20">
         
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 mb-6 hover:shadow-md transition">
-            <h3 class="text-xl font-bold mb-2">轮足机器人标准化教学平台演进</h3>
-            <p class="text-sm text-gray-500 mb-4">产品负责人 / 具身智能实验室 | 2025.12 - 至今</p>
-            <ul class="list-disc list-inside text-gray-700 space-y-2">
-                <li><strong>痛点：</strong> 科研人员面临非平坦地形适应性难题，且底层算法验证周期极长。</li>
-                <li><strong>行动：</strong> 引入 Sim2Real 仿真先行流程 (Simscape/Mujoco)，重构基于 ESP32 与 SimpleFOC 的硬件架构。</li>
-                <li><strong>结果：</strong> 成功将 BOM 成本 <strong>降低 80%</strong>，缩短了 <strong>40%</strong> 的算法验证周期，新成员上手时间减半。</li>
-            </ul>
-        </div>
-        
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 mb-6 hover:shadow-md transition">
-            <h3 class="text-xl font-bold mb-2">Ascento 形态轮足机器人仿真与控制实现</h3>
-            <p class="text-sm text-gray-500 mb-4">核心开发者 | 机器人运动控制与算法验证</p>
-            <ul class="list-disc list-inside text-gray-700 space-y-2">
-                <li><strong>挑战：</strong> 复杂动力学系统下的平衡控制与多模态运动（如跳跃、抗扰动）实现难度极大。</li>
-                <li><strong>行动：</strong> 基于 MATLAB 与 Simscape 搭建高逼真度物理仿真环境，完成机器人的 URDF 建模与底层配置。独立推导并成功部署 LQR（线性二次型调节器）与 VMC（虚拟模型控制）算法。</li>
-                <li><strong>结果：</strong> 在 ROS2 环境下成功实现稳定闭环控制，为物理样机的软硬件协同与最终落地提供了极其可靠的算法基准。</li>
-            </ul>
+        <div class="mb-16">
+            <h2 class="text-2xl font-bold mb-8 border-b pb-2 flex items-center text-gray-900">
+                🚀 实践与商业项目 (Practical & Business)
+                <span class="ml-3 text-sm font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full hidden md:inline-block">点击卡片展开详情</span>
+            </h2>
+
+            <details class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6 group transition-all duration-300">
+                <summary class="p-8 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">轮足机器人标准化教学平台演进</h3>
+                        <p class="text-sm text-gray-500">产品负责人 & 项目助理 | 具身智能实验室</p>
+                    </div>
+                    <span class="transition duration-300 group-open:rotate-180 text-gray-400 flex-shrink-0">
+                        <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                    </span>
+                </summary>
+                <div class="p-8 pt-0 border-t border-gray-100 text-gray-700">
+                    <ul class="list-disc list-inside space-y-3 mb-6 mt-6 text-sm md:text-base">
+                        <li><strong>产品全生命周期：</strong> 识别科研人员痛点，主导将个人独立开发的“桌面级轮足机器人 MVP”转化为实验室标准科研平台。</li>
+                        <li><strong>成本与敏捷研发：</strong> 带领 5 人跨学科团队，重构硬件架构（基于 ESP32 与 SimpleFOC）。引入 Sim2Real 仿真先行流程，打通物理部署链路。</li>
+                        <li><strong>量化成果：</strong> BOM 成本大幅 <strong>降低 80%</strong>，算法验证周期 <strong>缩短 40%</strong>，建立标准化文档使新成员上手时间减半。</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6 group transition-all duration-300">
+                <summary class="p-8 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">Ascento 形态轮足机器人仿真与控制实现</h3>
+                        <p class="text-sm text-gray-500">核心开发者 | 机器人运动控制与算法验证</p>
+                    </div>
+                    <span class="transition duration-300 group-open:rotate-180 text-gray-400 flex-shrink-0">
+                        <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                    </span>
+                </summary>
+                <div class="p-8 pt-0 border-t border-gray-100 text-gray-700">
+                    <ul class="list-disc list-inside space-y-3 mb-6 mt-6 text-sm md:text-base">
+                        <li><strong>核心挑战：</strong> 复杂动力学系统下的平衡控制与多模态运动（如跳跃、抗扰动）实现。</li>
+                        <li><strong>技术行动：</strong> 基于 MATLAB 与 Simscape 搭建高逼真度物理仿真环境，完成机器人的 URDF 建模与底层配置。独立推导并成功部署 LQR 与 VMC 算法。</li>
+                        <li><strong>验证结果：</strong> 在 ROS2 环境下成功实现稳定闭环控制，为物理样机的软硬件协同提供了可靠的算法基准。</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6 group transition-all duration-300">
+                <summary class="p-8 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">模块化机器人平台商业计划 (Business Plan)</h3>
+                        <p class="text-sm text-gray-500">产品负责人 | 商业路演与架构规划</p>
+                    </div>
+                    <span class="transition duration-300 group-open:rotate-180 text-gray-400 flex-shrink-0">
+                        <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                    </span>
+                </summary>
+                <div class="p-8 pt-0 border-t border-gray-100 text-gray-700">
+                    <ul class="list-disc list-inside space-y-3 mb-6 mt-6 text-sm md:text-base">
+                        <li><strong>商业洞察：</strong> 现有科研或教育机器人形态单一，难以满足多场景、低成本的二次开发与验证需求。</li>
+                        <li><strong>产品规划：</strong> 设计包含“轮足、点足、纯轮”三种形态切换的模块化底盘方案。主导构建 PRD，完成竞品分析、应用场景定义及 BOM 精细化核算。</li>
+                        <li><strong>路演成果：</strong> 产出高可行性的完整商业路演方案，明确了 MVP 演进路线与市场切入点，打通从“技术 Demo”到“商业产品”的逻辑闭环。</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6 group transition-all duration-300">
+                <summary class="p-8 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">基于 MediaPipe 与 OpenCV 的手势识别系统</h3>
+                        <p class="text-sm text-gray-500">独立开发者 | 计算机视觉与自然交互</p>
+                    </div>
+                    <span class="transition duration-300 group-open:rotate-180 text-gray-400 flex-shrink-0">
+                        <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                    </span>
+                </summary>
+                <div class="p-8 pt-0 border-t border-gray-100 text-gray-700">
+                    <p class="mb-4 text-sm leading-relaxed mt-6">
+                        为探索更自然的人机交互方式（HCI），独立开发了这套轻量级的视觉识别方案。未来可无缝接入 ROS2 节点，作为机械臂或移动底盘的指令源。
+                    </p>
+                    <div class="bg-gray-50 rounded-lg p-5 border border-gray-100 mt-4">
+                        <h4 class="font-bold text-sm mb-2 text-gray-800">技术实现</h4>
+                        <p class="text-sm text-gray-600">提取手部 21 个关键点 3D 坐标，通过计算向量夹角与相对距离，实现对特定静态手势（如抓取、释放、指向）的高帧率精准分类。</p>
+                    </div>
+                </div>
+            </details>
+
+            <details class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6 group transition-all duration-300">
+                <summary class="p-8 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">RoboMaster 机甲大师赛：英雄机器人系统</h3>
+                        <p class="text-sm text-gray-500">电控组长 & 系统架构师 | 获西南分区赛冠军</p>
+                    </div>
+                    <span class="transition duration-300 group-open:rotate-180 text-gray-400 flex-shrink-0">
+                        <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                    </span>
+                </summary>
+                <div class="p-8 pt-0 border-t border-gray-100 text-gray-700">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-6">
+                        <div class="md:col-span-7">
+                            <ul class="list-disc list-inside space-y-3 mb-6 text-sm md:text-base">
+                                <li><strong>双主控硬件架构设计：</strong> 针对复杂多任务并发需求，主导设计“底盘板 + 云台板”的双大疆 C 板分布式架构。实现底盘高动态运动解算与云台高频姿态控制的物理隔离与逻辑解耦，极大提升了底层系统的鲁棒性。</li>
+                                <li><strong>多模态闭环控制算法：</strong> 针对底盘电机独立开发速度/位置双环 PID 控制器，确保复杂地形移动的精准平滑；融合 BMI1088 数据进行云台独立 PID 姿态解算，有效抑制高动态下的“运动漂移”。</li>
+                                <li><strong>跨部门协同与全链路联调：</strong> 打破技术壁垒，跨界协助机械组完成“双摩擦轮”与履带底盘构型的早期验证与选型优化；协同视觉算法组重构自瞄闭环，创新引入动态弹速等补偿参数，将 7 米打靶命中率从 30% 跃升至 100%（稳定 10 中 10）。</li>
+                                <li><strong>可视化调优与质量交付：</strong> 引入 STM32 CubeMonitor 进行底层数据可视化监控，针对发射机构完成高频瞬态响应测试与参数标定。作为组长建立标准化测试 SOP，保障赛期高质量交付。</li>
+                            </ul>
+
+                            <div class="bg-gray-50 border border-gray-200 rounded-lg p-5 mt-6 shadow-inner">
+                                <div class="flex items-center mb-4">
+                                    <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2.5 py-1 rounded uppercase tracking-wider">Tech Deep Dive</span>
+                                    <h4 class="font-bold text-gray-800 ml-3">高并发下的 CAN 总线抗丢包架构设计</h4>
+                                </div>
+                                <p class="text-sm text-gray-600 mb-4 leading-relaxed">
+                                    <strong>系统痛点：</strong>为攻克 43° 极限爬坡，英雄机器人引入“6 电机撑杆结构”。导致 C 板单路 CAN 需挂载 10 个电机，1kHz 高频解算下总线负载率飙升，引发严重丢包。面对此问题，我主导了全面的方案论证：
+                                </p>
+                                <ul class="text-sm text-gray-600 space-y-3 list-none pl-0">
+                                    <li class="flex items-start bg-white p-3 rounded border border-green-100 shadow-sm">
+                                        <span class="text-green-500 mr-2 text-lg leading-none mt-0.5">✅</span>
+                                        <span><strong>架构解耦与物理隔离 (最终方案)：</strong> 采用双 CAN 分流拓扑。彻底根除通信资源抢占。</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 flex flex-col items-center justify-start mt-2 md:mt-0">
+                            <div class="relative w-full rounded-xl overflow-hidden shadow-md border border-gray-200 group/image bg-gray-100 flex justify-center items-center min-h-[200px]">
+                                <img src="./assets/tracked-chassis.jpg" alt="英雄机器人履带底盘架构" class="w-full h-auto object-cover transform group-hover/image:scale-105 transition duration-500">
+                                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900/80 to-transparent p-4 pt-8 pointer-events-none">
+                                    <p class="text-white text-sm font-medium drop-shadow-md">英雄机器人：履带底盘架构</p>
+                                </div>
+                            </div>
+                            <div class="w-full mt-4 flex gap-2">
+                                <a href="https://www.bilibili.com/video/BV15xZPYREZa/" target="_blank" class="flex-1 flex justify-center items-center text-sm font-medium bg-blue-50 text-blue-700 px-3 py-2.5 rounded-lg hover:bg-blue-100 transition border border-blue-100 shadow-sm hover:shadow">
+                                    <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                                    观看赛区高光实况 (Bilibili)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </details>
+            
+            <details class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6 group transition-all duration-300">
+                <summary class="p-8 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">智能车载香氛机：从 0 到 1 商业化开发</h3>
+                        <p class="text-sm text-gray-500">项目经理 | 明月湖科创基地冬令营，获路演“最佳人气奖”</p>
+                    </div>
+                    <span class="transition duration-300 group-open:rotate-180 text-gray-400 flex-shrink-0">
+                        <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                    </span>
+                </summary>
+                <div class="p-8 pt-0 border-t border-gray-100 text-gray-700">
+                    <ul class="list-disc list-inside space-y-3 mb-6 mt-6 text-sm md:text-base">
+                        <li><strong>市场调研与洞察：</strong> 开展深度调研与竞品打分，通过问卷与用户深度访谈收集真实反馈，精准定位“香味挥发不均、缺乏智能化控制”等核心痛点。</li>
+                        <li><strong>产品定义与全流程管理：</strong> 统筹硬件与设计团队，将抽象痛点转化为具体的产品需求文档 (PRD)，主导从概念设计、原型开发到商业路演的完整闭环。</li>
+                        <li><strong>商业路演 (Pitch)：</strong> 作为项目接口人主导最终路演，凭借扎实的用户分析与可落地的产品商业逻辑，在众多团队中脱颖而出。</li>
+                    </ul>
+                </div>
+            </details>
+
+            <details class="bg-white rounded-xl shadow-sm border border-gray-100 mb-6 group transition-all duration-300">
+                <summary class="p-8 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                    <div>
+                        <h3 class="text-xl font-bold mb-2 group-hover:text-blue-600 transition">RoboCup 救援与旅游机器人大赛</h3>
+                        <p class="text-sm text-gray-500">嵌入式系统负责人 | 荣获国家级三等奖、省赛亚军</p>
+                    </div>
+                    <span class="transition duration-300 group-open:rotate-180 text-gray-400 flex-shrink-0">
+                        <svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                    </span>
+                </summary>
+                <div class="p-8 pt-0 border-t border-gray-100 text-gray-700">
+                    <ul class="list-disc list-inside space-y-3 mb-6 mt-6 text-sm md:text-base">
+                        <li><strong>需求分析与技术落地：</strong> 基于非结构化环境救援的赛题需求，主导规划了多传感器融合 (LiDAR + 视觉) 的技术方案。</li>
+                        <li><strong>底层开发与控制：</strong> 基于 STM32/ESP32 等底层硬件平台完成嵌入式开发，成功实现机器人在复杂环境下的鲁棒路径规划与避障控制。</li>
+                    </ul>
+                </div>
+            </details>
+
         </div>
 
-        <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-100 mb-6 hover:shadow-md transition">
-            <h3 class="text-xl font-bold mb-2">模块化机器人平台商业计划 (Business Plan)</h3>
-            <p class="text-sm text-gray-500 mb-4">产品负责人 | 商业化落地与架构规划</p>
-            <ul class="list-disc list-inside text-gray-700 space-y-2">
-                <li><strong>痛点：</strong> 现有科研或教育机器人形态单一，难以满足多场景、低成本的二次开发与验证需求。</li>
-                <li><strong>行动：</strong> 规划设计包含“轮足、点足、纯轮”三种形态切换的模块化底盘方案。从零构建产品需求文档（PRD），主导竞品分析、应用场景定义及 BOM 成本精细化核算。</li>
-                <li><strong>结果：</strong> 产出具有高可行性的完整商业路演方案，明确了产品的 MVP 演进路线与市场切入点，打通从“技术 Demo”到“商业产品”的逻辑闭环。</li>
-            </ul>
+        <div>
+            <h2 class="text-2xl font-bold mb-8 border-b pb-2 flex items-center text-gray-900">
+                📚 核心课程与工程训练 (Coursework & Engineering)
+                <span class="ml-3 text-sm font-normal text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full hidden md:inline-block">理论与实践结合</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <details class="bg-white rounded-xl shadow-sm border border-gray-100 group transition-all duration-300 md:col-span-2">
+                    <summary class="p-5 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                        <div class="pr-4">
+                            <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition text-lg">定量化工程设计 1 (QEA_1)：水面无人快艇 (USV) 全栈研发</h3>
+                            <p class="text-sm text-gray-500 mt-1">从数学仿真、结构拓扑到底层电控的 V 型正向研发闭环</p>
+                        </div>
+                        <span class="text-gray-400 transition duration-300 group-open:rotate-180 flex-shrink-0"><svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg></span>
+                    </summary>
+                    <div class="p-6 pt-0 border-t border-gray-100 text-gray-700">
+                        
+                        <div class="mt-6 relative w-full rounded-xl overflow-hidden shadow-md border border-gray-200 group/team bg-gray-100 flex justify-center items-center">
+                            <img src="./assets/team-boat.jpg" alt="QEA_1 研发团队合影" class="w-full h-auto transform group-hover/team:scale-102 transition duration-700">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-gray-900/80 to-transparent p-4 pt-12 pointer-events-none">
+                                <p class="text-white text-sm font-medium drop-shadow-md">项目团队与研发实机合影</p>
+                            </div>
+                        </div>
+
+                        <div class="my-6 flex flex-col md:flex-row gap-6 items-center bg-gray-50/80 p-5 rounded-xl border border-gray-100">
+                            <div class="flex-1">
+                                <p class="text-sm leading-relaxed text-gray-700">
+                                    <strong>项目背景：</strong>主导研发一艘具备 10kg 载重能力与极高抗倾覆稳定性（120° 极限倾覆角）的无人快艇。坚持“理论计算先行验证，软硬协同敏捷迭代”的工程规范。
+                                </p>
+                            </div>
+                            <div class="w-full md:w-1/4 relative rounded-lg overflow-hidden shadow-sm border border-gray-200 flex-shrink-0">
+                                <img src="./assets/boat-water.jpg" alt="无人艇水面测试" class="w-full h-24 object-cover">
+                                <div class="absolute bottom-0 left-0 right-0 bg-gray-900/40 text-center py-1">
+                                    <p class="text-[10px] text-white">水面航行实测</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <div class="bg-blue-50/50 rounded-lg p-4 border border-blue-100 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-sm mb-2 text-blue-800 flex items-center"><span class="mr-2">📐</span> MATLAB 建模与验证</h4>
+                                    <ul class="text-xs text-gray-600 space-y-2 list-disc list-inside mb-4">
+                                        <li><strong>水动力学解算：</strong>导入 STL 模型，精准计算浮心与倾覆力矩，推导出 19L 排水量与 120° 倾覆极限。</li>
+                                        <li><strong>动力学仿真：</strong>建立双电机差速微分方程，完成 PID 闭环参数整定。</li>
+                                    </ul>
+                                </div>
+                                <div class="rounded border border-blue-200/30 overflow-hidden bg-white mt-auto">
+                                    <img src="./assets/matlab-calc.jpg" alt="MATLAB 倾覆角计算" class="w-full h-auto object-contain">
+                                </div>
+                            </div>
+
+                            <div class="bg-amber-50/50 rounded-lg p-4 border border-amber-100 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-sm mb-2 text-amber-800 flex items-center"><span class="mr-2">⚙️</span> 机械设计与 DFM</h4>
+                                    <ul class="text-xs text-gray-600 space-y-2 list-disc list-inside mb-4">
+                                        <li><strong>整船骨架构建：</strong>独立完成 882x365mm 流线型船体 3D 建模。</li>
+                                        <li><strong>公差与密封优化：</strong>优化孔位公差（+0.3mm）。设计独立防水电气舱，激光切割亚克力与硅胶圈密封。</li>
+                                    </ul>
+                                </div>
+                                <div class="rounded border border-amber-200/30 overflow-hidden bg-white mt-auto">
+                                    <img src="./assets/mech-model.jpg" alt="船体机械建模" class="w-full h-auto object-contain">
+                                </div>
+                            </div>
+
+                            <div class="bg-emerald-50/50 rounded-lg p-4 border border-emerald-100 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-sm mb-2 text-emerald-800 flex items-center"><span class="mr-2">🧠</span> 嵌入式电控算法</h4>
+                                    <ul class="text-xs text-gray-600 space-y-2 list-disc list-inside mb-4">
+                                        <li><strong>系统架构：</strong>基于 STM32 主控与 DSP 加速库构建底层算力平台。</li>
+                                        <li><strong>传感器融合：</strong>手写 EKF 算法，融合 6 轴 IMU 与 GPS 数据，实现高动态精准姿态解算。</li>
+                                    </ul>
+                                </div>
+                                <div class="rounded border border-emerald-200/30 overflow-hidden bg-white mt-auto">
+                                    <img src="./assets/embed-logic.jpg" alt="电控算法逻辑导图" class="w-full h-auto object-contain">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <a href="./docs/Boat-Design-Report.pdf" target="_blank" class="inline-flex items-center text-xs font-medium bg-gray-50 text-gray-700 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition border border-gray-200 shadow-sm hover:shadow">
+                                <svg class="w-4 h-4 mr-1.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                📄 查阅《水面无人快艇全栈研发报告》
+                            </a>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="bg-white rounded-xl shadow-sm border border-gray-100 group transition-all duration-300 md:col-span-2">
+                    <summary class="p-5 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                        <div class="pr-4">
+                            <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition text-lg">定量化工程设计 2 (QEA_2)：全栈心电信号 (ECG) 检测与分析系统</h3>
+                            <p class="text-sm text-gray-500 mt-1">涵盖底层周期信号测控、ADS1292 生物电采集与 RNN 辅助诊断</p>
+                        </div>
+                        <span class="text-gray-400 transition duration-300 group-open:rotate-180 flex-shrink-0"><svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg></span>
+                    </summary>
+                    <div class="p-6 pt-0 border-t border-gray-100 text-gray-700">
+                        
+                        <p class="mb-5 text-sm leading-relaxed mt-4">
+                            <strong>项目背景：</strong>本项目分为两大阶段。前期基于 STM32F4 自主构建底层的周期信号发生与高精度测量仪；后期引入医疗级 ADS1292 传感器，完成心电信号的实时采集、DSP 滤波降噪、心率提取及屏幕可视化，并拓展了基于大模型的心律异常识别。
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            <div class="bg-indigo-50/50 rounded-lg p-4 border border-indigo-100 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-sm mb-2 text-indigo-800 flex items-center"><span class="mr-2">📡</span> 周期信号发生与测量</h4>
+                                    <ul class="text-xs text-gray-600 space-y-2 list-disc list-inside mb-4">
+                                        <li><strong>信号生成：</strong>利用 DAC + DMA 结合查找表，实现 100Hz-10kHz 信号精准输出。</li>
+                                        <li><strong>测量与 FFT：</strong>配置 ADC 400kHz 采样，利用 CMSIS-DSP 库进行 4096 点 FFT 分析。</li>
+                                        <li><strong>算法调优：</strong>引入二阶 IIR 低通与稳态算法，将幅值测量误差极限压缩至 <strong>2% 以内</strong>。</li>
+                                    </ul>
+                                </div>
+                                <div class="rounded border border-indigo-200/50 overflow-hidden bg-white mt-auto">
+                                    <img src="./assets/signal-lcd.jpg" alt="LCD 实时波形显示" class="w-full h-auto object-contain hover:scale-105 transition duration-500">
+                                </div>
+                            </div>
+
+                            <div class="bg-cyan-50/50 rounded-lg p-4 border border-cyan-100 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-sm mb-2 text-cyan-800 flex items-center"><span class="mr-2">🫀</span> ADS1292 心电采集</h4>
+                                    <ul class="text-xs text-gray-600 space-y-2 list-disc list-inside mb-4">
+                                        <li><strong>硬件调优：</strong>解决传感器 5V/3.3V 复位电平不匹配故障，打通稳定 SPI 链路。</li>
+                                        <li><strong>算法移植：</strong>在 MATLAB 中设计 FIR 低通与 IIR 直流陷波滤波器，无缝移植至主控板。</li>
+                                        <li><strong>信号交互：</strong>在 TFT 屏幕上实时双屏绘制 ECG 波形与频域图。</li>
+                                    </ul>
+                                </div>
+                                <div class="rounded border border-cyan-200/50 overflow-hidden bg-white mt-auto">
+                                    <img src="./assets/ecg-hardware.jpg" alt="STM32与ADS1292硬件联调" class="w-full h-auto object-contain hover:scale-105 transition duration-500">
+                                </div>
+                            </div>
+
+                            <div class="bg-rose-50/50 rounded-lg p-4 border border-rose-100 flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-bold text-sm mb-2 text-rose-800 flex items-center"><span class="mr-2">🧠</span> AI 心律异常诊断</h4>
+                                    <ul class="text-xs text-gray-600 space-y-2 list-disc list-inside mb-4">
+                                        <li><strong>预处理：</strong>借助小波变换进行时频分析去噪，采用 Pan-Tompkins 算法提取 R 波特征。</li>
+                                        <li><strong>模型训练：</strong>基于 MIT-BIH 数据库构建数据集，使用 PyTorch 搭建三层 RNN 循环神经网络。</li>
+                                        <li><strong>成果量化：</strong>模型测试集最终准确率达到 <strong>98%</strong>，有效区分五类心搏状态。</li>
+                                    </ul>
+                                </div>
+                                <div class="rounded border border-rose-200/50 overflow-hidden bg-white mt-auto">
+                                    <img src="./assets/ai-ecg-plot.jpg" alt="AI 多分类心电预测图" class="w-full h-auto object-contain hover:scale-105 transition duration-500">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 flex flex-wrap gap-3">
+                            <a href="https://www.bilibili.com/video/BV1aMEEzvERf/?vd_source=a1cc97b3c2b68321d9ba32c03f0ede92" target="_blank" class="inline-flex items-center text-xs font-medium bg-blue-50 text-blue-700 px-3 py-2.5 rounded-lg hover:bg-blue-100 transition border border-blue-100 shadow-sm hover:shadow">
+                                <svg class="w-4 h-4 mr-1.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                                观看第一部分：信号发生与示波器实况 (Bilibili)
+                            </a>
+                            
+                            <a href="./docs/Signal-Measurement-Report.pdf" target="_blank" class="inline-flex items-center text-xs font-medium bg-gray-50 text-gray-700 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition border border-gray-200 shadow-sm hover:shadow">
+                                <svg class="w-4 h-4 mr-1.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                                📄 查阅《周期信号测量与发生仪设计报告》
+                            </a>
+
+                            <a href="./docs/ECG-Sensor-Report.pdf" target="_blank" class="inline-flex items-center text-xs font-medium bg-gray-50 text-gray-700 px-3 py-2.5 rounded-lg hover:bg-gray-100 transition border border-gray-200 shadow-sm hover:shadow">
+                                <svg class="w-4 h-4 mr-1.5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                📄 查阅《心电信号设计全栈报告》
+                            </a>
+                        </div>
+                    </div>
+                </details>
+
+
+                <details class="bg-white rounded-xl shadow-sm border border-gray-100 group transition-all duration-300">
+                    <summary class="p-5 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                        <div class="pr-4">
+                            <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition">基于线性代数的人脸识别系统</h3>
+                            <p class="text-xs text-gray-500 mt-1">特征值分解 (PCA) 的实际应用</p>
+                        </div>
+                        <span class="text-gray-400 transition duration-300 group-open:rotate-180 flex-shrink-0"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg></span>
+                    </summary>
+                    <div class="p-5 pt-0 border-t border-gray-100 text-sm text-gray-600">
+                        <p class="mt-3 mb-2"><strong>实现逻辑：</strong>运用主成分分析 (PCA) 或奇异值分解 (SVD) 提取特征脸 (Eigenfaces) 进行降维与比对。</p>
+                        <p><strong>成果：</strong>（待补充：算法最终的识别准确率或实现的工程难点。）</p>
+                    </div>
+                </details>
+
+                <details class="bg-white rounded-xl shadow-sm border border-gray-100 group transition-all duration-300">
+                    <summary class="p-5 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                        <div class="pr-4">
+                            <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition">工程原理：循迹 & 导航小车</h3>
+                        </div>
+                        <span class="text-gray-400 transition duration-300 group-open:rotate-180 flex-shrink-0"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg></span>
+                    </summary>
+                    <div class="p-5 pt-0 border-t border-gray-100 text-sm text-gray-600">
+                        <p class="mt-3 mb-2"><strong>核心内容：</strong>底层硬件搭建、传感器闭环控制 (如 PID) 与基础路径规划。</p>
+                        <p><strong>成果：</strong>（待补充：小车在复杂赛道上的表现，或你在调试传感器时解决的问题。）</p>
+                    </div>
+                </details>
+
+                <details class="bg-white rounded-xl shadow-sm border border-gray-100 group transition-all duration-300">
+                    <summary class="p-5 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                        <div class="pr-4">
+                            <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition">产品设计：VR 眼镜</h3>
+                        </div>
+                        <span class="text-gray-400 transition duration-300 group-open:rotate-180 flex-shrink-0"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg></span>
+                    </summary>
+                    <div class="p-5 pt-0 border-t border-gray-100 text-sm text-gray-600">
+                        <p class="mt-3 mb-2"><strong>核心内容：</strong>人机工程学、工业设计、CAD 建模与原型迭代。</p>
+                        <p><strong>成果：</strong>（待补充：产品最终的创新点是什么？解决了什么佩戴或光学痛点？）</p>
+                    </div>
+                </details>
+
+                <details class="bg-white rounded-xl shadow-sm border border-gray-100 group transition-all duration-300">
+                    <summary class="p-5 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                        <div class="pr-4">
+                            <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition">工程设计：斯特林发动机</h3>
+                        </div>
+                        <span class="text-gray-400 transition duration-300 group-open:rotate-180 flex-shrink-0"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg></span>
+                    </summary>
+                    <div class="p-5 pt-0 border-t border-gray-100 text-sm text-gray-600">
+                        <p class="mt-3 mb-2"><strong>核心内容：</strong>热力学原理应用、机械结构设计与精密加工基础。</p>
+                        <p><strong>成果：</strong>（待补充：如何优化气密性或摩擦力以提升发动机效率？）</p>
+                    </div>
+                </details>
+
+                <details class="bg-white rounded-xl shadow-sm border border-gray-100 group transition-all duration-300">
+                    <summary class="p-5 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                        <div class="pr-4">
+                            <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition">自然与设计 (Nature & Design)</h3>
+                        </div>
+                        <span class="text-gray-400 transition duration-300 group-open:rotate-180 flex-shrink-0"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg></span>
+                    </summary>
+                    <div class="p-5 pt-0 border-t border-gray-100 text-sm text-gray-600">
+                        <p class="mt-3 mb-2"><strong>核心内容：</strong>仿生学跨学科设计与创新思维。</p>
+                        <p><strong>成果：</strong>（待补充：你从哪种生物或自然现象中提取了设计灵感？）</p>
+                    </div>
+                </details>
+
+                <details class="bg-white rounded-xl shadow-sm border border-gray-100 group transition-all duration-300">
+                    <summary class="p-5 cursor-pointer flex justify-between items-center hover:bg-gray-50 transition rounded-xl group-open:rounded-b-none group-open:bg-gray-50/50">
+                        <div class="pr-4">
+                            <h3 class="font-bold text-gray-800 group-hover:text-blue-600 transition">概率论与数理统计实践</h3>
+                        </div>
+                        <span class="text-gray-400 transition duration-300 group-open:rotate-180 flex-shrink-0"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20"><path d="M6 9l6 6 6-6"></path></svg></span>
+                    </summary>
+                    <div class="p-5 pt-0 border-t border-gray-100 text-sm text-gray-600">
+                        <p class="mt-3 mb-2"><strong>核心内容：</strong>数据分布分析、假设检验与随机过程建模。</p>
+                        <p><strong>成果：</strong>（待补充：运用统计学工具解决的具体工程或数据验证问题。）</p>
+                    </div>
+                </details>
+                </div>
         </div>
     </section>
 
-    <section id="reading" class="max-w-5xl mx-auto px-6 py-16">
+    <section id="reading" class="max-w-5xl mx-auto px-6 py-16 scroll-mt-20">
         <h2 class="text-2xl font-bold mb-8 border-b pb-2">Books & Thinking</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-xl border border-gray-100">
+            <div class="bg-white p-6 rounded-xl border border-gray-100 hover:shadow-md transition">
+                <div class="text-2xl mb-3">📘</div>
                 <h4 class="font-bold mb-2">《启示录 (Inspired)》</h4>
                 <p class="text-sm text-gray-600">塑造了我从技术视角向用户价值与商业化落地的产品思维转换。</p>
             </div>
-            <div class="bg-white p-6 rounded-xl border border-gray-100">
+            <div class="bg-white p-6 rounded-xl border border-gray-100 hover:shadow-md transition">
+                <div class="text-2xl mb-3">✒️</div>
                 <h4 class="font-bold mb-2">稼轩词与史铁生散文</h4>
-                <p class="text-sm text-gray-600">在冰冷的机器人逻辑之外，提供充满韧性与张力的人文表达。</p>
+                <p class="text-sm text-gray-600">在推导 LQR 和死磕 VMC 的冰冷逻辑之外，提供充满韧性与张力的人文表达。</p>
             </div>
-             <div class="bg-white p-6 rounded-xl border border-gray-100">
+             <div class="bg-white p-6 rounded-xl border border-gray-100 hover:shadow-md transition">
+                <div class="text-2xl mb-3">🗡️</div>
                 <h4 class="font-bold mb-2">《剑来》</h4>
-                <p class="text-sm text-gray-600">保持好奇心与长期主义的故事沉淀。</p>
+                <p class="text-sm text-gray-600">长期追更的思维放松区，保持好奇心与长期主义的故事沉淀。</p>
             </div>
         </div>
     </section>
 
     <footer class="bg-white border-t py-8 mt-16 text-center text-sm text-gray-500">
-        <p>Built with ❤️ by Proury. 正在备考 IELTS，探索更广阔的世界。</p>
+        <p>Built with ❤️ by Proury. <br class="md:hidden">正在备考 IELTS，探索更广阔的世界。</p>
     </footer>
 
 </body>
